@@ -18,10 +18,14 @@ targets:
     platform: iOS
     sources:
       - path: Gram
+      - path: Shared
+    dependencies:
+      - target: PostingMonitor
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.marshallz.unscroll
         PRODUCT_NAME: Gram
+        CODE_SIGN_ENTITLEMENTS: Gram/Gram.entitlements
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
@@ -48,3 +52,22 @@ targets:
           - UIApplicationShortcutItemType: com.marshallz.gram.settings
             UIApplicationShortcutItemTitle: Settings
             UIApplicationShortcutItemIconSymbolName: slider.horizontal.3
+
+  PostingMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PostingMonitor
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.marshallz.unscroll.PostingMonitor
+        CODE_SIGN_ENTITLEMENTS: PostingMonitor/PostingMonitor.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: PostingMonitor/Info.plist
+      properties:
+        CFBundleDisplayName: Posting Monitor
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PostingMonitor

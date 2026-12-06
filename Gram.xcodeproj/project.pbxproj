@@ -8,29 +8,68 @@
 
 /* Begin PBXBuildFile section */
 		10093F8BD5694D7DDCECCD27 /* GramApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 416179489E98179B5A875C60 /* GramApp.swift */; };
+		2C205CA4F80CE13DEB43A564 /* PostingWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC7825350DA780061E83A20 /* PostingWindow.swift */; };
+		2CDFC6F95016D3B53413E2AC /* PostingGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBEA5AD4D6918467EAD78E6 /* PostingGate.swift */; };
+		2FAF424EDD25C31424C8E7E7 /* PostingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07F3CEA0355A7D22AB1A5DF3 /* PostingSettingsView.swift */; };
 		4CB98747F0E4FB4F0766A3A3 /* BrowserModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0D81EFF744737F471470196 /* BrowserModel.swift */; };
 		4CED843897D68A6538CEEE27 /* filter.js in Resources */ = {isa = PBXBuildFile; fileRef = 6D61EA8E05E03F26519E0275 /* filter.js */; };
 		5AB27D165BF7D7177CC38181 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA14A14E5A737857A3C5CB2C /* ContentView.swift */; };
+		6E32D6DA01F0F734C860F97A /* PostingGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBEA5AD4D6918467EAD78E6 /* PostingGate.swift */; };
 		720655B6F3AD652E459EE62B /* FilterSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F325D97C75D5C9FF4A923968 /* FilterSettings.swift */; };
 		8D93D5ACAE30E5E8C1D739E0 /* SessionTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 799E41D4F2AD263E23CED0DD /* SessionTimer.swift */; };
 		C4F08A832CE8DA9D96E99A13 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1F0091D101B7870C69E8CB5 /* Assets.xcassets */; };
 		CA3E9DE485AF000EF4D8FDEC /* rules.js in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4399FC3077F2DD01ED2C1 /* rules.js */; };
 		D5E5EA81E7FB60913EABB1AC /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D98524A1281B74FAA38AA07 /* SettingsView.swift */; };
 		E1C784CEB426B6103AD5D816 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 50D5CADD73B079CCAE649EB7 /* PrivacyInfo.xcprivacy */; };
+		F3D242B10A7B6BC7A88E34FB /* PostingMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0F0BB397CEDBBF40B539CAE1 /* PostingMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F562E4EF270E5552A2002B1A /* PostingMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7B06B725675B15EF18024F8 /* PostingMonitor.swift */; };
+		F6CADB77B1012B053D1FA200 /* PostingWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC7825350DA780061E83A20 /* PostingWindow.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		88E530CE1C3F40D567247B7A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5C89F18257A57D58EBB75F42 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 35A59D7618CCF1C2E2C0DE5A;
+			remoteInfo = PostingMonitor;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0510EC62052FE04003FCCC43 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F3D242B10A7B6BC7A88E34FB /* PostingMonitor.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		07F3CEA0355A7D22AB1A5DF3 /* PostingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostingSettingsView.swift; sourceTree = "<group>"; };
+		0F0BB397CEDBBF40B539CAE1 /* PostingMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PostingMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1064F362C257AE2E74C28B50 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2ACF21BC4C5D4D1A9C2E0C1A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3CBEA5AD4D6918467EAD78E6 /* PostingGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostingGate.swift; sourceTree = "<group>"; };
 		416179489E98179B5A875C60 /* GramApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GramApp.swift; sourceTree = "<group>"; };
+		471FA987A8F86B6BFDD0E4EE /* PostingMonitor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PostingMonitor.entitlements; sourceTree = "<group>"; };
 		4DB4399FC3077F2DD01ED2C1 /* rules.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = rules.js; sourceTree = "<group>"; };
-		50D5CADD73B079CCAE649EB7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		50D5CADD73B079CCAE649EB7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		5B4E6DAE02DFA443AEDD12A3 /* Gram.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Gram.entitlements; sourceTree = "<group>"; };
+		6BC7825350DA780061E83A20 /* PostingWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostingWindow.swift; sourceTree = "<group>"; };
 		6D61EA8E05E03F26519E0275 /* filter.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = filter.js; sourceTree = "<group>"; };
 		799E41D4F2AD263E23CED0DD /* SessionTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimer.swift; sourceTree = "<group>"; };
 		9D98524A1281B74FAA38AA07 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		A1F0091D101B7870C69E8CB5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B0D81EFF744737F471470196 /* BrowserModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserModel.swift; sourceTree = "<group>"; };
+		C7B06B725675B15EF18024F8 /* PostingMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostingMonitor.swift; sourceTree = "<group>"; };
 		CA14A14E5A737857A3C5CB2C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		E7BC9ED3A156BC8DCC6E3FED /* Gram.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gram.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7BC9ED3A156BC8DCC6E3FED /* Gram.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Gram.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F325D97C75D5C9FF4A923968 /* FilterSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterSettings.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -49,8 +88,27 @@
 			isa = PBXGroup;
 			children = (
 				F859E8F5F49EE23C39F4A7BF /* Gram */,
+				A62DDD51DDFE972758F2C58E /* PostingMonitor */,
+				69F3D56BD7D2A5847A7E008D /* Shared */,
 				FF2DA9B2CC068FD505D52041 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		69F3D56BD7D2A5847A7E008D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				3CBEA5AD4D6918467EAD78E6 /* PostingGate.swift */,
+				6BC7825350DA780061E83A20 /* PostingWindow.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		6F2D4D9E4630B5FA4E7100BB /* Posting */ = {
+			isa = PBXGroup;
+			children = (
+				07F3CEA0355A7D22AB1A5DF3 /* PostingSettingsView.swift */,
+			);
+			path = Posting;
 			sourceTree = "<group>";
 		};
 		9602556242EEFEDB41BB927D /* Web */ = {
@@ -72,6 +130,16 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		A62DDD51DDFE972758F2C58E /* PostingMonitor */ = {
+			isa = PBXGroup;
+			children = (
+				1064F362C257AE2E74C28B50 /* Info.plist */,
+				471FA987A8F86B6BFDD0E4EE /* PostingMonitor.entitlements */,
+				C7B06B725675B15EF18024F8 /* PostingMonitor.swift */,
+			);
+			path = PostingMonitor;
+			sourceTree = "<group>";
+		};
 		B5A163003F08E6985ED941C2 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
@@ -84,8 +152,10 @@
 		F859E8F5F49EE23C39F4A7BF /* Gram */ = {
 			isa = PBXGroup;
 			children = (
+				5B4E6DAE02DFA443AEDD12A3 /* Gram.entitlements */,
 				2ACF21BC4C5D4D1A9C2E0C1A /* Info.plist */,
 				10C428D29A6E60EED94E5A96 /* App */,
+				6F2D4D9E4630B5FA4E7100BB /* Posting */,
 				A12C6A9F01E49652EAE383EB /* Resources */,
 				B5A163003F08E6985ED941C2 /* Settings */,
 				9602556242EEFEDB41BB927D /* Web */,
@@ -97,6 +167,7 @@
 			isa = PBXGroup;
 			children = (
 				E7BC9ED3A156BC8DCC6E3FED /* Gram.app */,
+				0F0BB397CEDBBF40B539CAE1 /* PostingMonitor.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -110,10 +181,12 @@
 			buildPhases = (
 				072C9699D01C3A23DF36B83D /* Sources */,
 				E4BEAE77A39A26EDC3EFBA9E /* Resources */,
+				0510EC62052FE04003FCCC43 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				AEE6FACE39625538AF7729E8 /* PBXTargetDependency */,
 			);
 			name = Gram;
 			packageProductDependencies = (
@@ -122,6 +195,23 @@
 			productReference = E7BC9ED3A156BC8DCC6E3FED /* Gram.app */;
 			productType = "com.apple.product-type.application";
 		};
+		35A59D7618CCF1C2E2C0DE5A /* PostingMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03995BB300BA8387D2A1B59D /* Build configuration list for PBXNativeTarget "PostingMonitor" */;
+			buildPhases = (
+				C379A929389A5C6D8F8610E2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PostingMonitor;
+			packageProductDependencies = (
+			);
+			productName = PostingMonitor;
+			productReference = 0F0BB397CEDBBF40B539CAE1 /* PostingMonitor.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -129,9 +219,14 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2720;
+				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					0F425C5225CADA49433CF976 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					35A59D7618CCF1C2E2C0DE5A = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -151,6 +246,7 @@
 			projectRoot = "";
 			targets = (
 				0F425C5225CADA49433CF976 /* Gram */,
+				35A59D7618CCF1C2E2C0DE5A /* PostingMonitor */,
 			);
 		};
 /* End PBXProject section */
@@ -178,12 +274,33 @@
 				5AB27D165BF7D7177CC38181 /* ContentView.swift in Sources */,
 				720655B6F3AD652E459EE62B /* FilterSettings.swift in Sources */,
 				10093F8BD5694D7DDCECCD27 /* GramApp.swift in Sources */,
+				6E32D6DA01F0F734C860F97A /* PostingGate.swift in Sources */,
+				2FAF424EDD25C31424C8E7E7 /* PostingSettingsView.swift in Sources */,
+				F6CADB77B1012B053D1FA200 /* PostingWindow.swift in Sources */,
 				8D93D5ACAE30E5E8C1D739E0 /* SessionTimer.swift in Sources */,
 				D5E5EA81E7FB60913EABB1AC /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C379A929389A5C6D8F8610E2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2CDFC6F95016D3B53413E2AC /* PostingGate.swift in Sources */,
+				F562E4EF270E5552A2002B1A /* PostingMonitor.swift in Sources */,
+				2C205CA4F80CE13DEB43A564 /* PostingWindow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AEE6FACE39625538AF7729E8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 35A59D7618CCF1C2E2C0DE5A /* PostingMonitor */;
+			targetProxy = 88E530CE1C3F40D567247B7A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		49BEA74F54A80D17CC033BBA /* Release */ = {
@@ -223,10 +340,9 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 39CU47BFJA;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -241,7 +357,6 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -253,6 +368,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Gram/Gram.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Gram/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -268,11 +384,29 @@
 			};
 			name = Debug;
 		};
+		81835F5BAA2F0F4D6E781F07 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PostingMonitor/PostingMonitor.entitlements;
+				INFOPLIST_FILE = PostingMonitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.marshallz.unscroll.PostingMonitor;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		97A01FE66538885309BE53F8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Gram/Gram.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Gram/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -285,6 +419,23 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		D6421140343C1723EC427AC5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PostingMonitor/PostingMonitor.entitlements;
+				INFOPLIST_FILE = PostingMonitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.marshallz.unscroll.PostingMonitor;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -325,10 +476,9 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 39CU47BFJA;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -350,7 +500,6 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -360,6 +509,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		03995BB300BA8387D2A1B59D /* Build configuration list for PBXNativeTarget "PostingMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				81835F5BAA2F0F4D6E781F07 /* Debug */,
+				D6421140343C1723EC427AC5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		3DB25F96E2BA0408FE4A4B15 /* Build configuration list for PBXProject "Gram" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

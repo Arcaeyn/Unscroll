@@ -1,0 +1,17 @@
+import Foundation
+
+let start = Date(timeIntervalSince1970: 1_700_000_000)
+let window = PostingWindow(start: start, minutes: 5, cooldown: 180)
+precondition(window.isOpen(at: start))
+precondition(window.isOpen(at: start.addingTimeInterval(299)))
+precondition(!window.isOpen(at: start.addingTimeInterval(300)))
+precondition(!window.canStart(at: start.addingTimeInterval(300)))
+precondition(!window.canStart(at: window.ready.addingTimeInterval(-1)))
+precondition(window.canStart(at: window.ready))
+let finished = PostingWindow(end: .distantPast, ready: window.ready)
+precondition(!finished.isOpen(at: start.addingTimeInterval(60)))
+precondition(!finished.canStart(at: start.addingTimeInterval(60)))
+let next = PostingWindow(start: window.ready, minutes: 10, cooldown: 60)
+precondition(next.end.timeIntervalSince(window.ready) == 600)
+precondition(next.ready.timeIntervalSince(next.end) == 3600)
+print("Posting-window deadline and cooldown checks passed")
