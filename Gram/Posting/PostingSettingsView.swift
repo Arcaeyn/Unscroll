@@ -90,7 +90,7 @@ struct PostingDashboard: View {
                     Label("Personal here. Professional there.", systemImage: "person.crop.circle")
                         .font(.subheadline.weight(.semibold))
                     Text("Keep your personal account in Unscroll and your work account in Instagram. Posting time keeps counting when you leave the app. After your break, start a new window whenever you're ready.")
-                    Text("This protects the whole Instagram app. It cannot limit you to posting or one account. Screen Time access can be revoked in iPhone Settings.")
+                    Text("Instagram disappears from your Home Screen during the cooldown and returns for your posting window. This protects the whole Instagram app. It cannot limit you to posting or one account. Screen Time access can be revoked in iPhone Settings.")
                 }
                 .font(.footnote).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
@@ -137,7 +137,7 @@ struct PostingDashboard: View {
             VStack(spacing: 8) {
                 Text(posting ? "Make something good." : committed ? "You're done for now." : configured ? "Ready when you are." : "Less scrolling. More creating.")
                     .font(.title2.weight(.bold)).multilineTextAlignment(.center)
-                Text(posting ? "Your posting window closes in" : committed ? "Your next posting window is available in" : configured ? "Instagram is protected. Open a short window to post." : "Give Instagram a purpose and a time limit.")
+                Text(posting ? "Your posting window closes in" : committed ? "Your next posting window is available in" : configured ? "Instagram is hidden until you open a posting window." : "Give Instagram a purpose and a time limit.")
                     .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
             if posting || committed {

@@ -32,11 +32,13 @@ enum PostingGate {
         store.shield.webDomainCategories = nil
         store.shield.applicationCategories = nil
         store.webContent.blockedByFilter = nil
-        guard enabled else {
-            store.shield.applications = nil
-            return
-        }
-        store.shield.applications = PostingWindow(end: end, ready: ready).isOpen(at: now) ? nil : selection.applicationTokens
+        let shouldBlock = enabled && !PostingWindow(end: end, ready: ready).isOpen(at: now)
+        // Block native applications directly instead of using a shield overlay.
+        // iOS hides these apps and prevents launch; no website token is supplied.
+        store.application.blockedApplications = shouldBlock
+            ? Set(selection.applicationTokens.map { Application(token: $0) }) : nil
+        // Migrate the previous overlay without resetting the posting/cooldown deadlines.
+        store.shield.applications = nil
     }
     static func start(minutes: Int, cooldown: Int, now: Date = Date()) throws {
         guard enabled, now >= ready, !selection.applicationTokens.isEmpty else { return }
