@@ -25,7 +25,17 @@ enum PostingGate {
     static var end: Date { Date(timeIntervalSince1970: defaults.double(forKey: "posting.end")) }
     static var ready: Date { Date(timeIntervalSince1970: defaults.double(forKey: "posting.ready")) }
     static func reconcile(now: Date = Date()) {
-        guard enabled else { return }
+        // This store owns native-app protection only. Explicitly remove website and
+        // category policies on every entry point, including extension callbacks,
+        // so persisted policies cannot spill into Unscroll's WKWebView.
+        store.shield.webDomains = nil
+        store.shield.webDomainCategories = nil
+        store.shield.applicationCategories = nil
+        store.webContent.blockedByFilter = nil
+        guard enabled else {
+            store.shield.applications = nil
+            return
+        }
         store.shield.applications = PostingWindow(end: end, ready: ready).isOpen(at: now) ? nil : selection.applicationTokens
     }
     static func start(minutes: Int, cooldown: Int, now: Date = Date()) throws {
