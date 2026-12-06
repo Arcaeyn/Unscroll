@@ -11,6 +11,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                PostingSettingsView()
                 Section {
                     LabeledContent("Today", value: Clock.long(timer.todayTotal))
                     Toggle("Show timer at the top", isOn: $timer.showTimer)

@@ -89,3 +89,31 @@ npm run bench    # filter CPU cost on a large, changing feed
 Debug builds also accept `-mockPage /path/to/page.html`, which renders a local page as instagram.com so the filters run on it (add `-mockURL https://www.instagram.com/direct/t/1/` to choose the address), and `-limitSeconds 20` to shorten the session limit.
 
 The project is generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `project.yml`.
+
+## Native Instagram posting windows
+
+Settings → **Instagram posting** adds optional Screen Time protection for the separate native Instagram app. Your Unscroll login remains independent, so you can keep your personal account here and your professional account in Instagram.
+
+1. Allow Screen Time access, choose **only Instagram** in Apple's app picker, and turn on protection.
+2. Choose a posting window (default **5 minutes**) and cooldown (default **180 minutes**).
+3. Tap **Unlock Instagram**. The window counts wall-clock time, including time outside Instagram. Finish early to immediately re-lock it.
+4. Once the window ends, Instagram stays shielded. After the cooldown you can manually start another window; it does not open automatically. Settings, app selection, and disabling protection are frozen until the original cooldown expires. Unused minutes do not accumulate.
+
+This shields an entire app; it cannot enforce a particular account or a posting-only interface. Apple's picker uses private tokens, so Unscroll cannot verify the selected app is Instagram. Permission revocation, deleting Unscroll, and changes to the device clock are outside this self-control feature's guarantees. No tamper-proof or permanent lock is promised.
+
+### Screen Time signing and verification
+
+Both targets need a paid Apple Developer team, the Family Controls entitlement, and the same App Group (`group.com.marshallz.unscroll`). If changing bundle IDs, update the App Group in both entitlements files and `Shared/PostingGate.swift`. The original free-account instructions above apply to the previous version without these capabilities. App Store/TestFlight distribution needs Apple's Family Controls distribution approval for **both** `com.marshallz.unscroll` and `com.marshallz.unscroll.PostingMonitor`.
+
+The monitor runs in a Device Activity extension, independently of Unscroll. Apple requires monitoring intervals of at least 15 minutes, so short windows use a longer schedule with an end warning at the intended deadline. App foreground/Settings also reconcile the shield. Screen Time callbacks are system-managed and are not a hard real-time guarantee; the later interval-end callback is a fallback. **Verify timing on a signed physical iPhone before relying on the block.** A simulator build cannot verify shielding, entitlements, or callbacks.
+
+Physical-device checklist:
+
+- Select Instagram, enable protection, and confirm Instagram is blocked while Unscroll still works.
+- Unlock for 1 minute; leave/force-quit Unscroll and keep Instagram foregrounded. Check the end-warning re-shields Instagram near the deadline.
+- Repeat with the phone locked, across midnight, and after restarting the phone. Check the shield and stored cooldown after reopening.
+- Finish early; verify the original cooldown remains and relaunching cannot start another window or change settings.
+- Deny/revoke Screen Time permission; verify the authorization prompt returns. Re-authorize during a cooldown and verify it is preserved.
+- At cooldown expiry, confirm Instagram remains blocked until a new manual window starts.
+
+Pure deadline checks: `swiftc Shared/PostingWindow.swift Tests/PostingWindow/main.swift -o /tmp/unscroll-window-tests && /tmp/unscroll-window-tests`.

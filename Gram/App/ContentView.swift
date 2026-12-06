@@ -88,6 +88,7 @@ struct ContentView: View {
         .onAppear {
             timer.onLock = { browser.suspendForLock() }
             timer.onUnlock = { browser.resumeAfterLock() }
+            PostingGate.reconcile()
             timer.becameActive()
             if timer.isLocked { browser.suspendForLock() }
             if !didShowWelcome {
@@ -102,7 +103,9 @@ struct ContentView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
-            case .active: timer.becameActive()
+            case .active:
+                PostingGate.reconcile()
+                timer.becameActive()
             case .background: timer.resignedActive()
             default: break
             }

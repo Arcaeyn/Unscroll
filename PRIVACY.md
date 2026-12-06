@@ -30,3 +30,7 @@ Unscroll is not directed at children. Instagram requires users to be at least 13
 ## Contact
 
 Questions: open an issue at https://github.com/Arcaeyn/Gram/issues
+
+## Optional native Instagram protection
+
+If enabled, Apple's Family Controls picker supplies opaque application tokens. Unscroll stores these tokens and posting/cooldown deadlines locally in its shared App Group so its Screen Time extension can enforce the chosen window. This data is not uploaded. Unscroll does not receive your native Instagram credentials or learn which account you use there.
