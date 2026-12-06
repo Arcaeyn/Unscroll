@@ -10,11 +10,17 @@ enum PostingGate {
     static let activity = DeviceActivityName("posting-window")
     static var selection: FamilyActivitySelection {
         get { (defaults.data(forKey: "posting.selection").flatMap { try? JSONDecoder().decode(FamilyActivitySelection.self, from: $0) }) ?? FamilyActivitySelection() }
-        set { defaults.set(try? JSONEncoder().encode(newValue), forKey: "posting.selection") }
+        set {
+            defaults.set(try? JSONEncoder().encode(newValue), forKey: "posting.selection")
+            defaults.synchronize()
+        }
     }
     static var enabled: Bool {
         get { defaults.bool(forKey: "posting.enabled") }
-        set { defaults.set(newValue, forKey: "posting.enabled") }
+        set {
+            defaults.set(newValue, forKey: "posting.enabled")
+            defaults.synchronize()
+        }
     }
     static var end: Date { Date(timeIntervalSince1970: defaults.double(forKey: "posting.end")) }
     static var ready: Date { Date(timeIntervalSince1970: defaults.double(forKey: "posting.ready")) }

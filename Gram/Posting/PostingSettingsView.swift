@@ -27,13 +27,20 @@ struct PostingSettingsView: View {
                     Text("Screen Time access is required to block the Instagram app.")
                         .font(.footnote).foregroundStyle(.secondary)
                 } else {
-                    Toggle("Protect native Instagram", isOn: $enabled)
-                        .disabled(committed)
-                        .onChange(of: enabled) { _, value in
+                    Toggle("Protect native Instagram", isOn: Binding(
+                        get: { enabled },
+                        set: { value in
+                            guard Date() >= PostingGate.ready else { return }
+                            enabled = value
                             PostingGate.enabled = value
                             if value { PostingGate.reconcile() }
                             else { PostingGate.store.clearAllSettings() }
-                        }
+                        }))
+                        .disabled(committed)
+                    LabeledContent("Protection", value: !enabled ? "Off" : selection.applicationTokens.isEmpty ? "Choose an app" : posting ? "Posting window open" : "Blocking selected app")
+                    ForEach(Array(selection.applicationTokens), id: \.self) { token in
+                        Label(token)
+                    }
                     Button("Choose Instagram") { showPicker = true }
                         .disabled(committed)
                     Text(selection.applicationTokens.count == 1 ? "1 app selected — choose only Instagram." : "Select just the native Instagram app.")
@@ -66,15 +73,16 @@ struct PostingSettingsView: View {
             }
             .onChange(of: context.date) { _, now in PostingGate.reconcile(now: now) }
         }
-        .familyActivityPicker(isPresented: $showPicker, selection: $selection)
-        .onChange(of: selection) { _, value in
-            guard Date() >= PostingGate.ready else { selection = PostingGate.selection; return }
-            // Ignore categories and websites; Unscroll's own website must remain usable.
-            var appsOnly = FamilyActivitySelection()
-            appsOnly.applicationTokens = value.applicationTokens
-            PostingGate.selection = appsOnly
-            PostingGate.reconcile()
-        }
+        .familyActivityPicker(isPresented: $showPicker, selection: Binding(
+            get: { selection },
+            set: { value in
+                guard Date() >= PostingGate.ready else { return }
+                var appsOnly = FamilyActivitySelection()
+                appsOnly.applicationTokens = value.applicationTokens
+                selection = appsOnly
+                PostingGate.selection = appsOnly
+                PostingGate.reconcile()
+            }))
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { PostingGate.reconcile() }
         }
