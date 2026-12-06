@@ -8,7 +8,15 @@ struct GramApp: App {
 
     var body: some Scene {
         WindowGroup {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-previewPosting") {
+                NavigationStack { PostingDashboard() }
+            } else {
+                ContentView(settings: settings)
+            }
+            #else
             ContentView(settings: settings)
+            #endif
         }
     }
 }

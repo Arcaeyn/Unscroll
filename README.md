@@ -92,9 +92,9 @@ The project is generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) 
 
 ## Native Instagram posting windows
 
-Settings → **Instagram posting** adds optional Screen Time protection for the separate native Instagram app. Your Unscroll login remains independent, so you can keep your personal account here and your professional account in Instagram.
+Settings → **Post with purpose** adds optional Screen Time protection for the separate native Instagram app. Your Unscroll login remains independent, so you can keep your personal account here and your professional account in Instagram.
 
-1. Allow Screen Time access, choose **only Instagram** in Apple's app picker, and turn on protection.
+1. Tap **Choose Instagram**, allow Screen Time access if prompted, expand the app category and select **only Instagram**, then tap **Done**. Protection turns on when you save.
 2. Choose a posting window (default **5 minutes**) and cooldown (default **180 minutes**).
 3. Tap **Unlock Instagram**. The window counts wall-clock time, including time outside Instagram. Finish early to immediately re-lock it.
 4. Once the window ends, Instagram stays shielded. After the cooldown you can manually start another window; it does not open automatically. Settings, app selection, and disabling protection are frozen until the original cooldown expires. Unused minutes do not accumulate.
